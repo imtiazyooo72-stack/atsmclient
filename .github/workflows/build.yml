@@ -15,7 +15,7 @@ jobs:
       - name: Unzip source
         run: |
           mkdir project
-          unzip -o atsmclient-1_21_11-source.zip -d project
+          unzip -o atsmclient-1.21.11-source.zip -d project
       - name: Build
         working-directory: project
         run: gradle build
@@ -24,4 +24,4 @@ jobs:
           name: atsmclient-1.21.11
           path: |
             project/build/libs/*.jar
-            !project/build/libs/*-sources.jark
+            !project/build/libs/*-sources.jar
