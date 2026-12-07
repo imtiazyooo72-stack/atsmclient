@@ -16,6 +16,8 @@ jobs:
         run: |
           mkdir project
           unzip -o atsmclient-1.21.11-source.zip -d project
+      - name: Apply fixes
+        run: cp fixes/FlatButton.java project/src/main/java/com/atsm/screen/FlatButton.java
       - name: Build
         working-directory: project
         run: gradle build
