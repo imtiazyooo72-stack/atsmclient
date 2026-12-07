@@ -1,4 +1,4 @@
-name: Build
+name: build
 on: [push, workflow_dispatch]
 jobs:
   build:
@@ -11,13 +11,17 @@ jobs:
           java-version: 21
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: 8.8
-      - name: Unzip project
-        run: unzip -o "atsmclient(3).zip"
+          gradle-version: 9.2.1
+      - name: Unzip source
+        run: |
+          mkdir project
+          unzip -o atsmclient-1_21_11-source.zip -d project
       - name: Build
-        working-directory: atsmclient
+        working-directory: project
         run: gradle build
       - uses: actions/upload-artifact@v4
         with:
-          name: atsmclient-mod
-          path: atsmclient/build/libs/*.jar
+          name: atsmclient-1.21.11
+          path: |
+            project/build/libs/*.jar
+            !project/build/libs/*-sources.jark
