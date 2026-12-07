@@ -1,4 +1,4 @@
-name: Build
+name: build
 on:
   push:
   workflow_dispatch:
@@ -7,6 +7,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: unzip -o atsm-project.zip
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -14,11 +15,8 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 9.2.1
-      - run: |
-          unzip -q "atsmclient(1).zip"
-          cd atsmclient
-          gradle build
+      - run: gradle build --no-daemon
       - uses: actions/upload-artifact@v4
         with:
-          name: atsmclient-jar
-          path: atsmclient/build/libs/*.jar
+          name: atsmclient
+          path: build/libs/*.jar
