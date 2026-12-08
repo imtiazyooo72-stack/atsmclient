@@ -5,7 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o atsmclient-feather-style.zip -d mod
+      - run: unzip -o atsm-fixed.zip -d mod
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
