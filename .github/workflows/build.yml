@@ -6,6 +6,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -o atsm-fixed.zip -d mod
+      - run: sed -i 's/NativeImageBackedTexture(id.toString(), img)/NativeImageBackedTexture(() -> id.toString(), img)/' mod/src/main/java/com/atsm/CosmeticsManager.java
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
