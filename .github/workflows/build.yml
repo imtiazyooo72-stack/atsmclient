@@ -5,6 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: unzip -o atsmclient-feather-style.zip -d mod
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -12,18 +13,9 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 9.2.1
-      - name: Unzip source
-        run: |
-          mkdir project
-          unzip -o atsmclient-1.21.11-source.zip -d project
-      - name: Apply fixes
-        run: cp fixes/FlatButton.java project/src/main/java/com/atsm/screen/FlatButton.java
-      - name: Build
-        working-directory: project
-        run: gradle build
+      - run: gradle build
+        working-directory: mod
       - uses: actions/upload-artifact@v4
         with:
           name: atsmclient-1.21.11
-          path: |
-            project/build/libs/*.jar
-            !project/build/libs/*-sources.jar
+          path: mod/build/libs/*.jar
